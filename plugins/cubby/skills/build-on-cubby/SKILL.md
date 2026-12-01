@@ -48,7 +48,18 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    section `plan_app` names with `docs` and read it whole: the sections are verified against
    the template's pinned versions, and public tutorials and memory are not. If it says
    `scaffold` would be refused, do not call `scaffold` or fetch the sections yet; tell the
-   user the options it names. Agree the name and the main screens with the user.
+   user the options it names, and never build into an existing app instead.
+
+   **Ask how they work before you scaffold** (business.md#business.questions, the first
+   section a plan names). Guess their kind of app from the request and fetch its guide
+   (that section lists nine), then ask what they use for this now and who will use it, then
+   only what those answers call for (replace their old tool or use it alongside, whether
+   they are an admin there, how access should work). Ask in the chat, two or three at a
+   time and five at most, and skip what the request already answered; if it says to build
+   straight through, ask nothing and say your guesses in the plan. If they use a tool now,
+   follow business.md#business.existing-tool. Repeat the plan back in one short paragraph
+   (the name, the main screens, who uses it) and build without waiting for an OK; the user
+   can still stop you.
 
 3. **`scaffold`: create the app.** Call it with the name (add `database: false` only if the
    app stores nothing). It creates the app on Cubby from the pinned template, with its own
@@ -179,6 +190,11 @@ wrote or changed (deploy.md#deploy.delta-files).
   of paths, and delete `.cubby/remove` once that upload has staged.
 
 ## Changing an existing app
+
+Change an app only when the user asked for that app, by its name or by picking it from
+`list_apps`. A request for a new app never goes into one that is already there, even one with
+the same name or when the workspace is at its app limit: give the user the options `plan_app`
+names instead.
 
 `list_apps` finds it: its id, status, URL, latest deployment and any staged files. Edit your
 copy, then stage, check and build as above: an upload sends your folder as it is, and in a
