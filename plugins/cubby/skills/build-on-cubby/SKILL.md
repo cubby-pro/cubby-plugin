@@ -61,10 +61,12 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    (the name, the main screens, who uses it) and build without waiting for an OK; the user
    can still stop you.
 
-3. **`scaffold`: create the app.** Call it with the name (add `database: false` only if the
-   app stores nothing). It creates the app on Cubby from the pinned template, with its own
-   icon already generated, and returns the app id, the file tree, where to edit first and
-   the house rules. A refused `scaffold` creates nothing.
+3. **`scaffold`: create the app.** Call it with the name, `database: false` only if the app
+   stores nothing, and the kits the answers call for: `kits: ["import"]` when records come
+   over from their old tool or a sheet, `kits: ["roles"]` when people in the app have
+   different powers, or both. It creates the app on Cubby from the pinned template, with
+   its own icon already generated, and returns the app id, the file tree, where to edit
+   first and the house rules. A refused `scaffold` creates nothing.
 
 4. **Write the app from Cubby's docs only.** Write every framework and SDK line from the
    sections you fetched with `docs`, never TanStack Start idioms from memory or public
@@ -95,7 +97,9 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    - Let the main lists show in the chat: give the app's one to three main list tools a
      view, `view: "table"` or `view: "list"` on the read tool, so the result can also be
      drawn in the conversation, where the chat app supports it, as a read-only table or
-     list in the app's own look (agent-tools.md#agent-tools.views). Never promise the
+     list in the app's own look (agent-tools.md#agent-tools.views). For a list a person
+     scans one item at a time, `view: "cards"` draws a card per row; name its parts with an
+     object such as `view: { title: "deal", status: "stage", value: "amount" }`. Never promise the
      user that screen, and still state the answer in words: the text answer is unchanged.
      An app created before in-chat views ignores the line (`check_app` reports
      `agent-tool-view-ignored`): remove the view line there, and the theme line and
@@ -316,16 +320,18 @@ When the app is live (step 7), finish with:
    edit or deploy; each includes the ones before it), and the person gets an email with the
    app's link. Someone without a Cubby account yet has 7 days to sign in with that address.
    Only workspace owners and admins can share, and there is no public link.
-4. **Its chat door:** A chat uses the app once the user adds `<app URL>/mcp` as a
-   connector; this connection does not. So if the app declares tools, give the user that
-   address to add to their chat app as a custom connector, and never tell them this chat
-   can read or change the app's data; on Team and Enterprise plans an Owner adds each
-   app's connector for the organization first
+4. **Its chat door:** Offer to help them add `<app URL>/mcp` to their chat as a connector;
+   this connection can't use it. If the app declares tools, ask whether they want to
+   connect it now so their chat can work with the app, and if so walk them through it one
+   step at a time, the same way they added Cubby; if not, point them to the app's own pages.
+   Never tell them this chat can read or change the app's data; on Team and Enterprise
+   plans an Owner adds each app's connector for the organization first
    (workspaces.md#workspaces.app-endpoint). If a tool has a view and `check_app` did not
    report `agent-tool-view-ignored`, say only that its result can also show in the chat
    where the chat app supports it; if it did, say nothing about the chat showing it.
 5. **Its look:** which of the three looks you picked, and that they can ask for another.
 
 For example: "Your PTO tracker is live at <the URL>. Open it and sign in with Cubby; only
-your workspace and the people you share it with can get in. To use it from your chat, add
-<the URL>/mcp as a connector. Want me to share it?"
+your workspace and the people you share it with can get in. Want to use it from this chat
+too? I can walk you through adding <the URL>/mcp as a connector, one step at a time. And
+want me to share it?"
