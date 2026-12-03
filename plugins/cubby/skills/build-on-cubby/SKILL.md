@@ -57,7 +57,8 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    they are an admin there, how access should work). Ask in the chat, two or three at a
    time and five at most, and skip what the request already answered; if it says to build
    straight through, ask nothing and say your guesses in the plan. If they use a tool now,
-   follow business.md#business.existing-tool. Repeat the plan back in one short paragraph
+   follow business.md#business.existing-tool. Plan it the way a pro in their line of work
+   runs it, not the bare minimum. Repeat the plan back in one short paragraph
    (the name, the main screens, who uses it) and build without waiting for an OK; the user
    can still stop you.
 
@@ -142,7 +143,7 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    the build failed, fix what the reason names and build again. Once it is live, `get_logs`
    shows its runtime output.
 
-8. **Tell the user.** See the last section.
+8. **Tell the user, then set it up with them.** See the last section.
 
 When any tool refuses, read its teaching error and the doc section it includes before you
 retry. A citation such as deploy.md#deploy.delta-files means: call `docs` with section
@@ -307,7 +308,7 @@ Cubby's non-negotiable rules are in house-rules.md, and `check_app` checks many 
   (house-rules.md#house-rules.agent-tools-declared). Never add, remove or restyle the
   "Built on Cubby" badge (house-rules.md#house-rules.one-stack).
 
-## Tell the user at the end
+## When the app is live
 
 When the app is live (step 7), finish with:
 
@@ -323,10 +324,12 @@ When the app is live (step 7), finish with:
 4. **Its chat door:** Offer to help them add `<app URL>/mcp` to their chat as a connector;
    this connection can't use it. If the app declares tools, ask whether they want to
    connect it now so their chat can work with the app, and if so walk them through it one
-   step at a time, the same way they added Cubby; if not, point them to the app's own pages.
-   Never tell them this chat can read or change the app's data; on Team and Enterprise
-   plans an Owner adds each app's connector for the organization first
-   (workspaces.md#workspaces.app-endpoint). If a tool has a view and `check_app` did not
+   step at a time, the same way they added Cubby, with the steps for their chat app
+   (workspaces.md#workspaces.app-endpoint); if not, point them to the app's own pages. You
+   cannot add it for them: never open a separate browser to do it, and never ask for their
+   password or a sign-in approval. Never tell them this chat can read or change the app's
+   data until they add its connector; on Team and Enterprise plans an Owner adds each app's
+   connector for the organization first. If a tool has a view and `check_app` did not
    report `agent-tool-view-ignored`, say only that its result can also show in the chat
    where the chat app supports it; if it did, say nothing about the chat showing it.
 5. **Its look:** which of the three looks you picked, and that they can ask for another.
@@ -335,3 +338,22 @@ For example: "Your PTO tracker is live at <the URL>. Open it and sign in with Cu
 your workspace and the people you share it with can get in. Want to use it from this chat
 too? I can walk you through adding <the URL>/mcp as a connector, one step at a time. And
 want me to share it?"
+
+**Then set it up with them, before you call it done** (business.md#business.setup): an app
+with nothing in it is not finished. Run a short interview, two or three questions at a time,
+and do each step yourself where a tool can:
+
+- **Its connector:** help them add it (item 4). In Claude, one link opens Add custom connector
+  already filled in; on Claude's Free plan, which holds one custom connector, Cubby's may leave
+  no room for it, so say so plainly (workspaces.md#workspaces.app-endpoint). With roles, they
+  open its People page before anything else (roles.md#roles.first-owner).
+- **What they have:** ask, and offer the easiest way to give it to you: a list, counts, a
+  paste or photos ("send a photo of the room and I'll count the machines"). Load it through
+  the app's own tools, say what you added, and ask about what you could not tell.
+- **Who uses it:** ask each person's name, sign-in email, and role or location. Then, in the
+  same turn, set each one up in the app AND `share` it with each one from outside the
+  workspace: never one without the other, because the app's own list lets nobody in. Say who
+  got an invitation, and that anyone new to Cubby has 7 days to sign in.
+- **What a pro keeps:** offer what someone in their line of work would also keep (for an
+  equipment log, a care schedule for each kind of machine, purchase and warranty dates, a
+  history of who did what) and add what they agree to.
