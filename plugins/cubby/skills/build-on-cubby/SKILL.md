@@ -107,9 +107,9 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
      stylesheet import if the file has them, and say nothing to the user about the chat
      showing results.
      Never put a view on a mutation, and never hand-write a screen.
-   - Design is part of done. Before the first page, pick one of the three looks by what
-     the app is for, Ledger, Notebook or Studio, build every page by that look's rules,
-     and tell the user which look you picked and that they can ask for another
+   - Design is part of done. Build every page from the template's app components by the
+     content patterns, Today first and what needs a person first, and tell the user the app
+     uses Cubby's look and that they can ask for their own brand color
      (styling.md#styling.design). Colors, radius and fonts come from `design/tokens.json`,
      never from values scattered through the pages (styling.md#styling.tokens-pipeline).
      The template ships no chart library and `package.json` cannot be sent, so draw
@@ -332,7 +332,7 @@ When the app is live (step 7), finish with:
    connector for the organization first. If a tool has a view and `check_app` did not
    report `agent-tool-view-ignored`, say only that its result can also show in the chat
    where the chat app supports it; if it did, say nothing about the chat showing it.
-5. **Its look:** which of the three looks you picked, and that they can ask for another.
+5. **Its look:** that it uses Cubby's look, and that they can ask for their own brand color.
 
 For example: "Your PTO tracker is live at <the URL>. Open it and sign in with Cubby; only
 your workspace and the people you share it with can get in. Want to use it from this chat
