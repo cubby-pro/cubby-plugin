@@ -132,8 +132,8 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
 6. **Build with `deploy_app`.** Call `deploy_app` without `build: false`: it builds the
    stored files plus the files in the call (only files you wrote or changed; an empty list
    builds what is stored). Cubby installs, builds, checks the bundle size and boots the app
-   before promoting it (deploy.md#deploy.build); the previous version serves until then. The
-   build does not typecheck: a type error that still compiles ships.
+   before promoting it (deploy.md#deploy.build); a live app serves its previous version until
+   then. The build does not typecheck: a type error that still compiles ships.
 
 7. **Confirm it is live with `list_apps`.** A build is queued: `deploy_app` returns a
    deployment id (or the URL itself when it builds inline). Call `list_apps` with the app id
