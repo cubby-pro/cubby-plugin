@@ -37,8 +37,9 @@ this one anywhere but these two files.
 
    `details` lists the build-on-cubby skill and the cubby MCP server; the last command lists
    build-on-cubby and installs nothing.
-4. For claude.ai, zip the `plugins/cubby` folder and upload it in Customize → Plugins → Add →
-   Upload plugin to check the skill loads and the Connectors tab shows Cubby.
+4. For claude.ai, zip the `plugins/cubby` folder and upload it in
+   **Plugins → Add → Upload plugin** to check the skill loads and Cubby shows under
+   **Connectors** on the plugin's page.
 
 ## Each release
 
