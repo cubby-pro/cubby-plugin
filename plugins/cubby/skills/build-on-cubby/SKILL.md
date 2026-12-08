@@ -56,12 +56,14 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    only what those answers call for (replace their old tool or use it alongside, whether
    they are an admin there, how access should work). Ask in the chat, two or three at a
    time and five at most, and skip what the request already answered; if it says to build
-   straight through, ask nothing and say your guesses in the plan. If they use a tool now,
-   follow business.md#business.existing-tool. Plan it the way a pro in their line of work
-   runs it, not the bare minimum. End the plan with setting the app up with them once it
-   is live (step 8), not with the deploy. Repeat the plan back in one short paragraph (the
-   name, the main screens, who uses it) and build without waiting for an OK; the user can
-   still stop you.
+   straight through, ask nothing and say your guesses in the plan. One exception: if they
+   mention a sheet or an export and none is attached, ask for it before `scaffold` (the app
+   is built around its columns). If they use a tool now, follow
+   business.md#business.existing-tool. Plan it the way a pro in their line of work runs it,
+   not the bare minimum. End the plan with setting the app up with them once it is live
+   (step 8), not with the deploy. Repeat the plan back in one short paragraph (the name,
+   the main screens, who uses it) and build without waiting for an OK; the user can still
+   stop you.
 
 3. **`scaffold`: create the app.** Call it with the name, `database: false` only if the app
    stores nothing, and the kits the answers call for: `kits: ["import"]` when records come
@@ -251,10 +253,14 @@ its writes with its own data (auth.md#auth.rules).
   (data.md#data.lifecycle).
 - **Icons: `generate_icon`.** Makes the icon pair `scaffold` generated again, replacing any
   icon there, including an uploaded one; the next deploy ships it (pwa.md#pwa.icons).
-- **Deleting: `delete_app`.** It needs `confirm: true` and the app's exact name. Without the
-  confirm flag it only reports what would be deleted, and a name that does not match deletes
-  nothing. The URL stops serving at once; the database and files go after a 14-day recovery
-  hold. Always show the user which app it is first.
+- **Deleting: `delete_app`.** Always show the user which app it is first, and pass its exact
+  name. They approve every delete: in a chat that shows Cubby's confirmation form, they tick
+  its box; in a chat that shows no form, ask them in the conversation and call with
+  `confirm: true` only after their yes (without it, the call only reports what would be
+  deleted). A name that does not match deletes nothing. If the form comes back declined,
+  nothing was deleted: they can delete the app from its Danger zone tab in the dashboard (the
+  result gives the link). The URL stops serving at once; the database and files go after a
+  14-day recovery hold.
 - **Runtime output: `get_logs`.** Recent lines from the last hour, or from a time you give.
 - **Docs: `docs`.** The index of every section id, or one section verbatim.
 
@@ -318,8 +324,8 @@ When the app is live (step 7), finish with:
    is private by default: the workspace's members and the people it is shared with can open
    it. Ask the user to open it and try the signed-in pages, because you cannot sign in for
    them (auth.md#auth.sign-in).
-3. **Its chat door:** Offer to help them add `<app URL>/mcp` to their chat as a connector;
-   this connection can't use it. If the app declares tools, ask whether they want to
+3. **Its chat door:** If the app declares chat tools: Offer to help them add `<app URL>/mcp`
+   to their chat as a connector; this connection can't use it. Then ask whether they want to
    connect it now so their chat can work with the app, and if so walk them through it one
    step at a time, the same way they added Cubby, with the steps for their chat app
    (workspaces.md#workspaces.app-endpoint); if not, point them to the app's own pages. You
@@ -328,7 +334,9 @@ When the app is live (step 7), finish with:
    data until they add its connector; on Team and Enterprise plans an Owner adds each app's
    connector for the organization first. If a tool has a view and `check_app` did not
    report `agent-tool-view-ignored`, say only that its result can also show in the chat
-   where the chat app supports it; if it did, say nothing about the chat showing it.
+   where the chat app supports it; if it did, say nothing about the chat showing it. If the
+   app declares no chat tools, a connector would reach nothing: skip it, and point them to
+   the app's own pages.
 4. **How to share it:** in the setup below, with the whole team at once: `share` takes an
    email address and a level (view, edit or deploy; each includes the ones before it), and
    the person gets an email with the app's link. Someone without a Cubby account yet has
@@ -336,10 +344,10 @@ When the app is live (step 7), finish with:
    there is no public link.
 5. **Its look:** that it uses Cubby's look, and that they can ask for their own brand color.
 
-For example: "Your PTO tracker is live at <the URL>. Open it and sign in with Cubby; only
-your workspace and the people you share it with can get in. Want to use it from this chat
-too? I can walk you through adding <the URL>/mcp as a connector, one step at a time. Then
-let's load what you have and add your team."
+For example, when the app declares chat tools: "Your PTO tracker is live at <the URL>. Open
+it and sign in with Cubby; only your workspace and the people you share it with can get in.
+Want to use it from this chat too? I can walk you through adding <the URL>/mcp as a
+connector, one step at a time. Then let's load what you have and add your team."
 
 **Then set it up with them, before you call it done** (business.md#business.setup): an app
 with nothing in it is not finished. Run a short interview, two or three questions at a time,
@@ -347,18 +355,26 @@ and do each step yourself where a tool can. The first deploy's result gives thes
 for the app, and on the app's first day `list_apps` gives them again once it is live; take them
 in this order:
 
-- **Its connector:** help them add it first, before the data and the team (item 3). In Claude,
-  one link opens Add custom connector already filled in, and `list_apps` gives it on the app's
-  first day; on Claude's Free plan, which holds one custom connector, Cubby's may leave no room
-  for it, so say so plainly (workspaces.md#workspaces.app-endpoint). With roles, they open its
+- **Its connector:** if the app declares chat tools, help them add it first, before the data
+  and the team (item 3). In Claude, one link opens Add custom connector already filled in, and
+  `list_apps` gives it on the app's first day; on Claude's Free plan, which holds one custom
+  connector, Cubby's may leave no room for it, so say so plainly
+  (workspaces.md#workspaces.app-endpoint). If the app declares no chat tools, a connector would
+  reach nothing: skip it, and point them to the app's own pages. With roles, they open its
   People page before anything else (roles.md#roles.first-owner).
 - **What they have:** ask, and offer the easiest way to give it to you: a list, counts, a
   paste or photos ("send a photo of the room and I'll count the machines"). Load it through
-  the app's own tools, say what you added, and ask about what you could not tell.
+  the app's own tools, say what you added, and ask about what you could not tell; if the app
+  declares no chat tools, tell them how to enter it on the app's pages instead.
 - **Who uses it:** ask for the whole team in one message: each person's name, sign-in email,
   and role or location. Then, in the same turn, set each one up in the app AND `share` it with
   each one from outside the workspace: never one without the other, because the app's own list
-  lets nobody in. Say who got an invitation, and that anyone new to Cubby has 7 days to sign in.
+  lets nobody in. With roles, add them all at once: if the app declares the add-people tool and
+  its connector is added, list each name and email, ask, then add them (roles.md#roles.check);
+  otherwise, if its People page has the paste box, write out one "Name <email>" a line for them
+  to paste there, each added as an editor; the owner changes a role on the person's row
+  (roles.md#roles.people); without the box, it takes one at a time. Say who got an invitation,
+  and that anyone new to Cubby has 7 days to sign in.
 - **What it can't do:** say the limits that touch what they asked for: it keeps records, not
   files or photos; it can't offer a public form for strangers; it sends and receives no email
   of its own; and nothing in it runs on a timer, so walk them through a schedule where their
@@ -370,3 +386,5 @@ in this order:
   history of who did what) and add what they agree to.
 - **Throughout:** check a page's own fields before you tell them what to enter, quote the
   tools' numbers as they return them, and say "tested on a stand-in" when that is what you did.
+  Never ask them to sign in as a teammate to check what someone else sees; say what you tested
+  and how.
