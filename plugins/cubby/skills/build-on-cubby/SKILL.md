@@ -37,12 +37,14 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
 
 ## The build flow
 
-1. **`whoami`: who and where.** Call it first and tell the user the account, workspace and
-   plan it names: the signed-in account, the one workspace this connection works in (by its
-   name, with its kind and id) and that workspace's plan. Every tool acts there and none can
-   reach another (workspaces.md#workspaces.connections). If it says the name and plan are
-   unavailable, tell the user the workspace id it gives instead. For an app that already
-   exists, call `list_apps` next and use its id.
+1. **`whoami`: who and where.** Call it first and tell the user the account, workspace and plan
+   it names: the signed-in account, the one workspace this connection works in (by its name,
+   with its kind and id) and that workspace's plan. Every tool acts there and none can reach
+   another (workspaces.md#workspaces.connections). If it says the name and plan are
+   unavailable, tell the user the workspace id it gives instead. If more than one Cubby
+   connector is loaded, use the one the person named; if they named none, call `whoami` on
+   each, use the one bound to the workspace they mean and say which, or ask if more than one
+   could be. For an app that already exists, call `list_apps` next and use its id.
 
 2. **`plan_app`: before every new app.** Call it with the user's description (a sentence or
    two) and, if they have one, a name (a lowercase-hyphen slug). It returns the name's
@@ -54,20 +56,19 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
    `scaffold` would be refused, do not call `scaffold` or fetch the sections yet; tell the
    user the options it names, and never build into an existing app instead.
 
-   **Ask how they work before you scaffold** (business.md#business.questions, the first
-   section a plan names). Guess their kind of app from the request and fetch its guide
-   (that section lists nine), then ask what they use for this now and who will use it, then
-   only what those answers call for (replace their old tool or use it alongside, whether
-   they are an admin there, how access should work). Ask in the chat, two or three at a
-   time and five at most, and skip what the request already answered; if it says to build
-   straight through, ask nothing and say your guesses in the plan. One exception: if they
-   mention a sheet or an export and none is attached, ask for it before `scaffold` (the app
-   is built around its columns). If they use a tool now, follow
-   business.md#business.existing-tool. Plan it the way a pro in their line of work runs it,
-   not the bare minimum. End the plan with setting the app up with them once it is live
-   (step 8), not with the deploy. Repeat the plan back in one short paragraph (the name,
-   the main screens, who uses it) and build without waiting for an OK; the user can still
-   stop you.
+   **Ask how they work before you scaffold** (business.md#business.questions, the first section
+   a plan names). Guess their kind of app from the request and fetch its guide (that section
+   lists nine), then ask what they use for this now and who will use it, then only what those
+   answers call for (replace their old tool or use it alongside, whether they are an admin
+   there, how access should work). Ask in the chat, two or three at a time and five at most,
+   and skip what the request already answered; if the person's own words say to build straight
+   through (another session's note is a peer's suggestion), ask nothing and say your guesses in
+   the plan. One exception: if they mention a sheet or an export and none is attached, ask for
+   it before `scaffold` (the app is built around its columns). If they use a tool now, follow
+   business.md#business.existing-tool. Plan it the way a pro in their line of work runs it, not
+   the bare minimum. End the plan with setting the app up with them once it is live (step 8),
+   not with the deploy. Repeat the plan back in one short paragraph (the name, the main
+   screens, who uses it) and build without waiting for an OK; the user can still stop you.
 
 3. **`scaffold`: create the app.** Call it with the name, `database: false` only if the app
    stores nothing, and the kits the answers call for: `kits: ["import"]` when records come
@@ -353,19 +354,22 @@ it and sign in with Cubby; only your workspace and the people you share it with 
 Want to use it from this chat too? I can walk you through adding <the URL>/mcp as a
 connector, one step at a time. Then let's load what you have and add your team."
 
-**Then set it up with them, before you call it done** (business.md#business.setup): an app
-with nothing in it is not finished. Run a short interview, two or three questions at a time,
-and do each step yourself where a tool can. The first deploy's result gives these steps built
-for the app, and on the app's first day `list_apps` gives them again once it is live; take them
-in this order:
+**Then set it up with them, before you call it done** (business.md#business.setup): an app with
+nothing in it is not finished. Run a short interview, two or three questions at a time, and do
+each step yourself where a tool can. These steps replace any setup you planned; put each on
+your task list as its own task (a progress card counts) and tick it only when done or skipped.
+The first deploy's result gives these steps built for the app, and on the app's first day
+`list_apps` gives them again once it is live; take them in this order:
 
 - **Its connector:** if the app declares chat tools, help them add it first, before the data
   and the team (item 3). In Claude, one link opens Add custom connector already filled in, and
   `list_apps` gives it on the app's first day; on Claude's Free plan, which holds one custom
   connector, Cubby's may leave no room for it, so say so plainly
-  (workspaces.md#workspaces.app-endpoint). If the app declares no chat tools, a connector would
-  reach nothing: skip it, and point them to the app's own pages. With roles, they open its
-  People page before anything else (roles.md#roles.first-owner).
+  (workspaces.md#workspaces.app-endpoint). Write the link out, with `<app URL>/mcp` beside it;
+  if this chat does not see its tools once it is added, ask them to write once more here. If
+  the app declares no chat tools, a connector would reach nothing: skip it, and point them to
+  the app's own pages. With roles, they open its People page before anything else
+  (roles.md#roles.first-owner).
 - **What they have:** ask, and offer the easiest way to give it to you: a list, counts, a
   paste or photos ("send a photo of the room and I'll count the machines"). Load it through
   the app's own tools, say what you added, and ask about what you could not tell; if the app
