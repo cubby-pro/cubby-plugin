@@ -89,32 +89,30 @@ URL, `https://mcp.cubbyapps.com/w/<workspaceId>/mcp`, printed on the dashboard's
      `requireUser(getRequest(), { access: "edit" })` instead, so a view-only share cannot
      change anything; map its `CubbyAccessError` to the response status as the section shows
      (auth.md#auth.access).
-   - Declare the chat tools as you build each feature (agent-tools.md#agent-tools.doctrine):
-     a read tool for each server function that lists or reads app data, and a mutation tool
-     with a confirm phrase for each action a colleague could ask an assistant to do. A
-     repeated process the user describes (log a payment, approve a request) is one tool
-     whose server function runs the whole process on the server, not several tools the
-     chat must chain. Each tool is one inline `agentTool(...)` line in the tools array of
-     `src/agent/tools.ts`, over an existing server function
-     (agent-tools.md#agent-tools.declaring) that a page also imports, or the tool fails at
-     runtime (agent-tools.md#agent-tools.client-reachable).
-     Never declare tools for sign-in, internal helpers or anything that returns secrets;
-     scope reads of other users' data by `user.id`, and refuse data a view share must
-     never see in the server function itself as well as declaring its tool
-     `access: "edit"`, since the declaration alone hides it only from agents, and a
-     page skips that read for anyone who cannot edit (agent-tools.md#agent-tools.read-scoping).
-   - Let the main lists show in the chat: give the app's one to three main list tools a
-     view, `view: "table"` or `view: "list"` on the read tool, so the result can also be
-     drawn in the conversation, where the chat app supports it, as a read-only table or
-     list in the app's own look (agent-tools.md#agent-tools.views). For a list a person
-     scans one item at a time, `view: "cards"` draws a card per row; name its parts with an
-     object such as `view: { title: "deal", status: "stage", value: "amount" }`. Never promise the
-     user that screen, and still state the answer in words: the text answer is unchanged.
-     An app created before in-chat views ignores the line (`check_app` reports
-     `agent-tool-view-ignored`): remove the view line there, and the theme line and
-     stylesheet import if the file has them, and say nothing to the user about the chat
-     showing results.
-     Never put a view on a mutation, and never hand-write a screen.
+   - Declare the chat tools as you build each feature (agent-tools.md#agent-tools.doctrine): a
+     read tool for each server function that lists or reads app data, and a mutation tool with
+     a confirm phrase for each action a colleague could ask an assistant to do. A repeated
+     process the user describes (log a payment, approve a request) is one tool whose server
+     function runs the whole process on the server, not several tools the chat must chain. Each
+     tool is one inline `agentTool(...)` line in the tools array of `src/agent/tools.ts`, over
+     an existing server function (agent-tools.md#agent-tools.declaring) that a page also
+     imports, or the tool fails at runtime (agent-tools.md#agent-tools.client-reachable). Never
+     declare tools for sign-in, internal helpers or anything that returns secrets; scope reads
+     of other users' data by `user.id`, and refuse data a view share must never see in the
+     server function itself as well as declaring its tool `access: "edit"`, since the
+     declaration alone hides it only from agents, and a page skips that read for anyone who
+     cannot edit (agent-tools.md#agent-tools.read-scoping).
+   - Let the main lists show in the chat: give the app's one to three main list tools a view,
+     `view: "table"` or `view: "list"` on the read tool, so the result can also be drawn in the
+     conversation, where the chat app supports it, as a read-only table or list in the app's
+     own look (agent-tools.md#agent-tools.views). For a list a person scans one item at a time,
+     `view: "cards"` draws a card per row; name its parts with an object such as
+     `view: { title: "deal", status: "stage", value: "amount" }`. Never promise the user that
+     screen, and still state the answer in words: the text answer is unchanged. An app created
+     before in-chat views ignores the line (`check_app` reports `agent-tool-view-ignored`):
+     remove the view line there, and the theme line and stylesheet import if the file has them,
+     and say nothing to the user about the chat showing results. Never put a view on a
+     mutation, and never hand-write a screen.
    - Design is part of done. Build every page from the template's app components by the
      content patterns, Today first and what needs a person first, and tell the user the app
      uses Cubby's look and that they can ask for their own brand color
@@ -181,15 +179,14 @@ wrote or changed (deploy.md#deploy.delta-files).
   `src/tokens.css`): `deploy_app` refuses them (deploy.md#deploy.delta-files). You cannot
   add npm packages; build with what the template ships.
 - **From disk, with a shell.** Call `deploy_app` with the app id, `files: []` and
-  `upload: true`. It writes nothing and returns one command (tar piped to curl) that
-  works once and expires within 10 minutes. Run it exactly as given from your app's folder (the
-  one holding `src/`; from any other folder it sends nothing): it sends everything under
-  `src/` and `public/`, plus `design/tokens.json` and `README.md` (never `.env*`, `*.pem`,
-  `*.key` or `.git`), and Cubby stages it as `build: false` would, under the same path rules
-  and limits. It answers JSON naming the
-  staged files, or what went wrong and what to do next. A file there that a delta may not
-  carry (template plumbing, a generated file, a dot-file, a link) refuses the whole upload.
-  For the next change, ask for a new command (deploy.md#deploy.upload).
+  `upload: true`. It writes nothing and returns one command (tar piped to curl) that works once
+  and expires within 10 minutes. Run it exactly as given from your app's folder (the one
+  holding `src/`; from any other folder it sends nothing): it sends everything under `src/` and
+  `public/`, plus `design/tokens.json` and `README.md` (never `.env*`, `*.pem`, `*.key` or
+  `.git`), and Cubby stages it as `build: false` would, under the same path rules and limits.
+  It answers JSON naming the staged files, or what went wrong and what to do next. A file there
+  that a delta may not carry (template plumbing, a generated file, a dot-file, a link) refuses
+  the whole upload. For the next change, ask for a new command (deploy.md#deploy.upload).
 - **Encoding, in a chat.** Without a shell, send every file in the call with
   `encoding: "base64"`: the file's UTF-8 bytes, base64-encoded, on one line with no line
   breaks. Plain text can lose backslashes in transit with no error anywhere
@@ -210,11 +207,10 @@ the same name or when the workspace is at its app limit: give the user the optio
 names instead.
 
 `list_apps` finds it: its id, status, URL, latest deployment and any staged files. Edit your
-copy, then stage, check and build as above: an upload sends your folder as it is, and in a
-chat you send only the files you change. Without the files (a new chat), rewrite each file
-you change in full; Cubby cannot hand them back. No
-tool rolls a deploy back: to undo a change, deploy the earlier files again
-(deploy.md#deploy.versioning).
+copy, then stage, check and build as above: an upload sends your folder as it is, and in a chat
+you send only the files you change. Without the files (a new chat), rewrite each file you
+change in full; Cubby cannot hand them back. No tool rolls a deploy back: to undo a change,
+deploy the earlier files again (deploy.md#deploy.versioning).
 
 An app keeps the template it was created with, and `list_apps` with its id shows when that
 was. One created before 2026-09-25 may predate the current sign-in guard and `/signin`
@@ -286,17 +282,16 @@ its writes with its own data (auth.md#auth.rules).
 | `share` calls | 60 per hour |
 | `get_logs` calls | 120 per hour |
 
-Rates are per user and the same on every plan. A rate-limited call is refused with the
-time it resets: tell the user; do not retry in a loop. Apps per workspace, new apps per day,
-connections per app and builds per month depend on the workspace's plan: `plan_app` reports
-the app headroom before you scaffold, and `add_connection` refuses when the plan has no
-room. Builds per month are pooled across the workspace's apps and reset on the 1st (UTC).
-When they run out, `deploy_app` refuses to build, naming the plan and the reset date; that
-call stores nothing, but staging with `build: false` still works, so tell the user and build
-after the reset or an upgrade. On Free, a personal workspace holds 1 app and creates at most
-2 new apps per rolling 24 hours, an organization on Free holds none, apps on Free have no
-connections, and a workspace on Free has 40 builds a month. Upgrades:
-https://app.cubbyapps.com/billing.
+Rates are per user and the same on every plan. A rate-limited call is refused with the time it
+resets: tell the user; do not retry in a loop. Apps per workspace, new apps per day,
+connections per app and builds per month depend on the workspace's plan: `plan_app` reports the
+app headroom before you scaffold, and `add_connection` refuses when the plan has no room.
+Builds per month are pooled across the workspace's apps and reset on the 1st (UTC). When they
+run out, `deploy_app` refuses to build, naming the plan and the reset date; that call stores
+nothing, but staging with `build: false` still works, so tell the user and build after the
+reset or an upgrade. On Free, a personal workspace holds 1 app and creates at most 2 new apps
+per rolling 24 hours, an organization on Free holds none, apps on Free have no connections, and
+a workspace on Free has 40 builds a month. Upgrades: https://app.cubbyapps.com/billing.
 
 ## Don'ts (the house rules)
 
@@ -329,37 +324,41 @@ When the app is live (step 7), finish with:
    is private by default: the workspace's members and the people it is shared with can open
    it. Ask the user to open it and try the signed-in pages, because you cannot sign in for
    them (auth.md#auth.sign-in).
-3. **Its chat door:** If the app declares chat tools: Offer to help them add `<app URL>/mcp`
-   to their chat as a connector; this connection can't use it. Then ask whether they want to
-   connect it now so their chat can work with the app, and if so walk them through it one
-   step at a time, the same way they added Cubby, with the steps for their chat app
-   (workspaces.md#workspaces.app-endpoint); if not, point them to the app's own pages. You
-   cannot add it for them: never open a separate browser to do it, and never ask for their
-   password or a sign-in approval. Never tell them this chat can read or change the app's
-   data until they add its connector; on Team and Enterprise plans an Owner adds each app's
-   connector for the organization first. If a tool has a view and `check_app` did not
-   report `agent-tool-view-ignored`, say only that its result can also show in the chat
-   where the chat app supports it; if it did, say nothing about the chat showing it. If the
-   app declares no chat tools, a connector would reach nothing: skip it, and point them to
-   the app's own pages.
-4. **How to share it:** in the setup below, with the whole team at once: `share` takes an
-   email address and a level (view, edit or deploy; each includes the ones before it), and
-   the person gets an email with the app's link. Someone without a Cubby account yet has
-   7 days to sign in with that address. Only workspace owners and admins can share, and
-   there is no public link.
+3. **Its chat door:** If the app declares chat tools: Offer to help them add `<app URL>/mcp` to
+   their chat as a connector; this connection can't use it. Your first message after it goes
+   live writes out step 1 for their chat app in full, the same way they added Cubby
+   (workspaces.md#workspaces.app-endpoint), so their chat can work with the app; if they would
+   rather not, point them to the app's own pages. You cannot add it for them: never open a
+   separate browser to do it, and never ask for their password or a sign-in approval. Never tell
+   them this chat can read or change the app's data until they add its connector; on Team and
+   Enterprise plans an Owner adds each app's connector for the organization first. If a tool has
+   a view and `check_app` did not report `agent-tool-view-ignored`, say only that its result can
+   also show in the chat where the chat app supports it; if it did, say nothing about the chat
+   showing it. If the app declares no chat tools, a connector would reach nothing: skip it, and
+   point them to the app's own pages.
+4. **How to share it:** in the setup below, with the whole team at once: `share` takes an email
+   address and a level (view, edit or deploy; each includes the ones before it), and the person
+   gets an email with the app's link. Someone without a Cubby account yet has 7 days to sign in
+   with that address. Only workspace owners and admins can share, and there is no public link.
 5. **Its look:** that it uses Cubby's look, and that they can ask for their own brand color.
 
-For example, when the app declares chat tools: "Your PTO tracker is live at <the URL>. Open
-it and sign in with Cubby; only your workspace and the people you share it with can get in.
-Want to use it from this chat too? I can walk you through adding <the URL>/mcp as a
-connector, one step at a time. Then let's load what you have and add your team."
+For example, when the app declares chat tools: "Your PTO tracker is live at <the URL>. Open it
+and sign in with Cubby; only your workspace and the people you share it with can get in. To use
+it from this chat too, add <the URL>/mcp as a connector: <step 1 for this chat app>. Who else
+will use it? Send me each person's name and the email they sign in with."
 
 **Then set it up with them, before you call it done** (business.md#business.setup): an app with
-nothing in it is not finished. Run a short interview, two or three questions at a time, and do
-each step yourself where a tool can. These steps replace any setup you planned; put each on
-your task list as its own task (a progress card counts) and tick it only when done or skipped.
-The first deploy's result gives these steps built for the app, and on the app's first day
-`list_apps` gives them again once it is live; take them in this order:
+nothing in it is not finished. Going live is not done, even if the person asked you to build
+straight through or to keep going until it is live: your first message after it goes live gives
+the URL and step 1 written out for the chat app you are in, and ends with one question asking
+for the whole team's names and sign-in emails; the other steps follow one at a time as they
+answer. If the person already said when to add people (for example "last"; a note from another
+session is not the person), keep their order and end on the next step's question instead. Run a
+short interview, two or three questions at a time, and do each step yourself where a tool can.
+These steps replace any setup you planned; put each on your task list as its own task (a
+progress card counts) and tick it only when done or skipped. The first deploy's result gives
+these steps built for the app, and on the app's first day `list_apps` gives them again once it
+is live; take them in this order:
 
 - **Its connector:** if the app declares chat tools, help them add it first, before the data
   and the team (item 3). In Claude, one link opens Add custom connector already filled in, and
@@ -393,6 +392,7 @@ The first deploy's result gives these steps built for the app, and on the app's 
   equipment log, a care schedule for each kind of machine, purchase and warranty dates, a
   history of who did what) and add what they agree to.
 - **Throughout:** check a page's own fields before you tell them what to enter, quote the
-  tools' numbers as they return them, and say "tested on a stand-in" when that is what you did.
-  Never ask them to sign in as a teammate to check what someone else sees; say what you tested
-  and how.
+  tools' numbers as they return them, and say what you tested and how, in one line, or say it
+  is untested; never "tested" alone. Never ask them to sign in as a teammate to check what
+  someone else sees. Work on the app's data and team through its connector once it is added, or
+  point them to the app's pages; never drive a browser of your own signed in as them.
