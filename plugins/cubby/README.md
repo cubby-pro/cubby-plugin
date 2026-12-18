@@ -29,7 +29,9 @@ mcp.cubbyapps.com and sends it what building your apps takes: app names and desc
 the source files it writes, and the email addresses you ask it to share with. An agent that
 can run commands may send those source files with one upload command Cubby gives it, which
 sends the app's source folders (`src/`, `public/`, `design/tokens.json`, `README.md`) from
-the folder it runs in, to the same address. The plugin sends nothing anywhere else.
+the folder it runs in, to the same address. To change an app from a new chat, your agent can
+read that app's stored source files back from Cubby with the `get_app_files` tool; it reads
+only apps in your own workspace. The plugin sends nothing anywhere else.
 Credentials for outside systems never pass through the plugin or the chat: you type them
 into Cubby's vault through a one-time setup link. Your apps run on Cubby, at their own
 addresses on cubby.pro.

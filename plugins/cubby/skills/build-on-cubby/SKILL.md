@@ -157,18 +157,17 @@ retry. A citation such as deploy.md#deploy.delta-files means: call `docs` with s
 
 ## Keep your own copy of the files
 
-No tool returns an app's files. Cubby keeps the source, and your copy is the only one you
-can edit from. The template's own files are already on Cubby: you only ever send files you
-wrote or changed (deploy.md#deploy.delta-files).
+Cubby keeps the source; edit your own copy and send only files you wrote or changed
+(deploy.md#deploy.delta-files). Without that copy, `get_app_files` reads the app's files back.
 
 - **A coding agent** (Claude Code, Cursor, Codex, any agent with a filesystem): keep the
   files you write in a folder that mirrors the app's paths (`src/routes/index.tsx`,
   `design/tokens.json`, …), edit them there, and send them from it with an upload (Sending
-  files). Keep only files you wrote under its `src/` and `public/`. That folder is where you
-  pick the app up next time.
+  files). Keep only files you wrote under its `src/` and `public/`, and pick the app up there
+  next time, or rebuild it from every file `get_app_files` marks sendable, and only those.
 - **A chat** (claude.ai, Claude Desktop): write each file in full in the conversation and
   send exactly those bytes. The conversation is the copy: to change the app later, continue
-  in it, or rewrite whole files.
+  in it, or read the files you need back with `get_app_files`.
 
 ## Sending files
 
@@ -208,9 +207,9 @@ names instead.
 
 `list_apps` finds it: its id, status, URL, latest deployment and any staged files. Edit your
 copy, then stage, check and build as above: an upload sends your folder as it is, and in a chat
-you send only the files you change. Without the files (a new chat), rewrite each file you
-change in full; Cubby cannot hand them back. No tool rolls a deploy back: to undo a change,
-deploy the earlier files again (deploy.md#deploy.versioning).
+you send only the files you change. Without them (a new chat), `get_app_files` reads them back;
+if it says ahead-of-live, tell the user some stored files are not live yet. No tool rolls a
+deploy back: to undo a change, deploy the earlier files again (deploy.md#deploy.versioning).
 
 An app keeps the template it was created with, and `list_apps` with its id shows when that
 was. One created before 2026-09-25 may predate the current sign-in guard and `/signin`
@@ -281,6 +280,7 @@ its writes with its own data (auth.md#auth.rules).
 | `db` calls | 60 per hour |
 | `share` calls | 60 per hour |
 | `get_logs` calls | 120 per hour |
+| `get_app_files` pages | 120 per hour |
 
 Rates are per user and the same on every plan. A rate-limited call is refused with the time it
 resets: tell the user; do not retry in a loop. Apps per workspace, new apps per day,
